@@ -35,7 +35,7 @@ A Chrome extension that automatically monitors GitLab CI/CD pipelines and notifi
 
 3. The `config.js` file is already in `.gitignore` and won't be committed to version control
 
-**📚 Getting Telegram Credentials**: See [TELEGRAM_SETUP.md](TELEGRAM_SETUP.md) for detailed instructions on how to get your bot token and chat ID.
+**📚 Getting Telegram Credentials**: See [TELEGRAM_SETUP.md](docs/TELEGRAM_SETUP.md) for detailed instructions on how to get your bot token and chat ID.
 
 ### Step 2: Generate Icons
 
@@ -63,6 +63,16 @@ A Chrome extension that automatically monitors GitLab CI/CD pipelines and notifi
 3. Click "Save Settings"
 
 **Note**: Your Telegram credentials are already configured in `config.js`, so the extension will automatically use them. You can test the connection using the "Test Telegram Connection" button in the popup.
+
+## Documentation
+
+For detailed documentation, see the [`docs/`](docs/) folder:
+
+- 📖 [Installation Guide](docs/INSTALLATION.md) - Detailed installation instructions
+- 📱 [Telegram Setup](docs/TELEGRAM_SETUP.md) - Complete guide to setting up Telegram notifications
+- 🌐 [Proxy Setup](docs/PROXY_SETUP.md) - Configure proxy for Telegram API access
+- 🚀 [Quick Start Guide](docs/QUICK_START.md) - Get started quickly
+- 💡 [Usage Examples](docs/USAGE_EXAMPLE.md) - Real-world usage scenarios
 
 ## Usage
 
