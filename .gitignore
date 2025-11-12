@@ -33,3 +33,6 @@ logs/
 # Configuration (contains sensitive credentials)
 config.js
 
+
+# Snyk Security Extension - AI Rules (auto-generated)
+.cursor/rules/snyk_rules.mdc
