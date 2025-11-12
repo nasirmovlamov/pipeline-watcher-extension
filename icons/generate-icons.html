@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Extension Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ddd;
+      margin: 10px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .icons-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>GitLab Pipeline Watcher - Icon Generator</h1>
+  <p>Click "Generate Icons" to create the extension icons, then right-click each canvas and "Save Image As..."</p>
+  
+  <button onclick="generateIcons()">Generate Icons</button>
+  
+  <div class="icons-container">
+    <div>
+      <p>16x16</p>
+      <canvas id="canvas16" width="16" height="16"></canvas>
+    </div>
+    <div>
+      <p>48x48</p>
+      <canvas id="canvas48" width="48" height="48"></canvas>
+    </div>
+    <div>
+      <p>128x128</p>
+      <canvas id="canvas128" width="128" height="128"></canvas>
+    </div>
+  </div>
+
+  <div id="downloads"></div>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, size, size);
+      
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#4CAF50');
+      gradient.addColorStop(1, '#45a049');
+      ctx.fillStyle = gradient;
+      
+      // Draw rounded rectangle
+      const radius = size * 0.15;
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Draw pipeline icon (three connected circles)
+      ctx.strokeStyle = 'white';
+      ctx.fillStyle = 'white';
+      ctx.lineWidth = size * 0.05;
+      
+      const circleRadius = size * 0.12;
+      const spacing = size * 0.3;
+      const startX = size * 0.2;
+      const centerY = size * 0.5;
+      
+      // Draw connecting lines
+      ctx.beginPath();
+      ctx.moveTo(startX + circleRadius, centerY);
+      ctx.lineTo(startX + spacing - circleRadius, centerY);
+      ctx.moveTo(startX + spacing + circleRadius, centerY);
+      ctx.lineTo(startX + spacing * 2 - circleRadius, centerY);
+      ctx.stroke();
+      
+      // Draw circles
+      for (let i = 0; i < 3; i++) {
+        const x = startX + spacing * i;
+        ctx.beginPath();
+        ctx.arc(x, centerY, circleRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // Draw checkmark in last circle
+      const lastX = startX + spacing * 2;
+      ctx.strokeStyle = '#4CAF50';
+      ctx.lineWidth = size * 0.04;
+      ctx.beginPath();
+      ctx.moveTo(lastX - circleRadius * 0.4, centerY);
+      ctx.lineTo(lastX - circleRadius * 0.1, centerY + circleRadius * 0.4);
+      ctx.lineTo(lastX + circleRadius * 0.5, centerY - circleRadius * 0.5);
+      ctx.stroke();
+    }
+
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const downloadsDiv = document.getElementById('downloads');
+      downloadsDiv.innerHTML = '<h3>Right-click each canvas above and select "Save Image As...":</h3>';
+      downloadsDiv.innerHTML += '<ul>';
+      
+      sizes.forEach(size => {
+        const canvas = document.getElementById(`canvas${size}`);
+        drawIcon(canvas);
+        
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.textContent = `Download icon${size}.png`;
+        link.style.display = 'block';
+        link.style.margin = '5px 0';
+        
+        const li = document.createElement('li');
+        li.appendChild(link);
+        downloadsDiv.querySelector('ul').appendChild(li);
+      });
+      
+      downloadsDiv.innerHTML += '</ul>';
+    }
+
+    // Generate icons on page load
+    window.onload = generateIcons;
+  </script>
+</body>
+</html>
+

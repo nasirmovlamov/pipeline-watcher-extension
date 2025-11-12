@@ -1,0 +1,23 @@
+{
+  "name": "pipeline-watcher-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension that monitors GitLab CI/CD pipelines and notifies when all steps pass",
+  "scripts": {
+    "test": "echo \"No tests specified\"",
+    "lint": "echo \"No linting configured\"",
+    "generate-icons": "echo \"Please open icons/generate-icons.html in your browser to generate icons\""
+  },
+  "keywords": [
+    "gitlab",
+    "ci-cd",
+    "pipeline",
+    "chrome-extension",
+    "monitoring"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
